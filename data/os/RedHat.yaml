@@ -1,0 +1,4 @@
+---
+profile::webserver::package_name: 'httpd'
+profile::webserver::service_name: 'httpd'
+profile::base::ntp_service: 'chronyd'

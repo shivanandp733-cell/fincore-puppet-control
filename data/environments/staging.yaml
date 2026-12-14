@@ -1,0 +1,3 @@
+---
+profile::base::environment: 'staging'
+profile::base::environment_message: 'FinCore Staging Environment'

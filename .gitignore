@@ -1,0 +1,26 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+*.jks
+*.keystore
+hiera-eyaml/keys/
+keys/
+
+# Puppet SSL and certificates
+ssl/
+certs/
+*.csr
+*.crt
+
+# Local dependencies and generated files
+vendor/
+.bundle/
+*.log
+*.retry
+.DS_Store
+Thumbs.db

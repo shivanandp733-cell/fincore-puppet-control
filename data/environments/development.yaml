@@ -1,0 +1,3 @@
+---
+profile::base::environment: 'development'
+profile::base::environment_message: 'FinCore Development Environment'

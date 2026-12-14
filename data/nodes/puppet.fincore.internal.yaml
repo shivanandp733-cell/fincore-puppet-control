@@ -1,0 +1,3 @@
+---
+profile::base::node_description: 'FinCore Puppet Enterprise Primary Server'
+profile::base::node_role: 'puppet_primary'

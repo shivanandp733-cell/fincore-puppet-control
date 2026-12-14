@@ -1,0 +1,3 @@
+---
+profile::base::environment: 'production'
+profile::base::environment_message: 'FinCore Production Environment'

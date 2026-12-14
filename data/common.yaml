@@ -1,0 +1,4 @@
+---
+profile::base::company_name: 'FinCore Systems'
+profile::base::motd_message: 'Authorized access only. This system is managed by Puppet Enterprise.'
+profile::base::timezone: 'UTC'
