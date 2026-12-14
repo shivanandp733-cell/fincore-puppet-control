@@ -2,3 +2,5 @@
 profile::webserver::package_name: 'apache2'
 profile::webserver::service_name: 'apache2'
 profile::base::ntp_service: 'chrony'
+profile::base::ntp_package: 'chrony'
+profile::base::ssh_service: 'ssh'

@@ -3,6 +3,8 @@ class profile::base (
   String $motd_message,
   String $timezone,
   String $ntp_service,
+  String $ntp_package,
+  String $ssh_service,
   String $environment,
   String $environment_message,
   String $node_description,
@@ -26,11 +28,15 @@ class profile::base (
     command => "/usr/bin/timedatectl set-timezone '${timezone}'",
     unless  => "/usr/bin/test \"$(/usr/bin/timedatectl show --property=Timezone --value)\" = '${timezone}'",
   }
-
-  service { $ntp_service:
-    ensure => running,
-    enable => true,
+  package { $ntp_package:
+    ensure => installed,
   }
+  service { $ntp_service:
+    ensure  => running,
+    enable  => true,
+    require => Package[$ntp_package],
+  }
+
 
   file { '/etc/ssh/sshd_config.d/00-fincore-hardening.conf':
     ensure  => file,
@@ -44,10 +50,10 @@ class profile::base (
     command     => '/usr/sbin/sshd -t',
     refreshonly => true,
     subscribe   => File['/etc/ssh/sshd_config.d/00-fincore-hardening.conf'],
-    notify      => Service['sshd'],
+    notify      => Service[$ssh_service],
   }
 
-  service { 'sshd':
+  service { $ssh_service:
     ensure => running,
     enable => true,
   }
