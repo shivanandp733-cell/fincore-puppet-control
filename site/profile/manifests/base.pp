@@ -31,4 +31,24 @@ class profile::base (
     ensure => running,
     enable => true,
   }
+
+  file { '/etc/ssh/sshd_config.d/00-fincore-hardening.conf':
+    ensure  => file,
+    content => epp('profile/sshd_hardening.conf.epp'),
+    owner   => 'root',
+    group   => 'root',
+    mode    => '0600',
+  }
+
+  exec { 'validate-sshd-config':
+    command     => '/usr/sbin/sshd -t',
+    refreshonly => true,
+    subscribe   => File['/etc/ssh/sshd_config.d/00-fincore-hardening.conf'],
+    notify      => Service['sshd'],
+  }
+
+  service { 'sshd':
+    ensure => running,
+    enable => true,
+  }
 }
