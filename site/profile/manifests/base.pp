@@ -22,6 +22,10 @@ class profile::base (
     group   => 'root',
     mode    => '0644',
   }
+  exec { 'set-system-timezone':
+    command => "/usr/bin/timedatectl set-timezone '${timezone}'",
+    unless  => "/usr/bin/test \"$(/usr/bin/timedatectl show --property=Timezone --value)\" = '${timezone}'",
+  }
 
   service { $ntp_service:
     ensure => running,
