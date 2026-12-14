@@ -1,0 +1,19 @@
+<%- | String $company_name,
+      String $motd_message,
+      String $environment,
+      String $environment_message,
+      String $node_description,
+      String $node_role | -%>
+==================================================
+<%= $company_name %>
+==================================================
+
+Environment : <%= $environment %>
+Description : <%= $node_description %>
+Role        : <%= $node_role %>
+
+<%= $environment_message %>
+
+SECURITY NOTICE:
+<%= $motd_message %>
+==================================================
