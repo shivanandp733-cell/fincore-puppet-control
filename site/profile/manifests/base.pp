@@ -22,4 +22,9 @@ class profile::base (
     group   => 'root',
     mode    => '0644',
   }
+
+  service { $ntp_service:
+    ensure => running,
+    enable => true,
+  }
 }
