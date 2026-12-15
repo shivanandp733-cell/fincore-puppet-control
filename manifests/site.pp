@@ -3,6 +3,6 @@ node default {
 }
 
 node 'ubuntu-agent-01.fincore.internal' {
-  include profile::base
   include profile::webserver
+  include profile::database
 }
