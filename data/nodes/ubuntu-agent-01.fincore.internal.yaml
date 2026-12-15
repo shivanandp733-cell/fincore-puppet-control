@@ -1,0 +1,3 @@
+---
+profile::base::node_description: 'FinCore Ubuntu 22.04 Puppet Agent'
+profile::base::node_role: 'ubuntu_agent'

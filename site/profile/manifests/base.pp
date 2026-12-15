@@ -5,6 +5,7 @@ class profile::base (
   String $ntp_service,
   String $ntp_package,
   String $ssh_service,
+  String $ssh_package,
   String $environment,
   String $environment_message,
   String $node_description,
@@ -36,23 +37,23 @@ class profile::base (
     enable  => true,
     require => Package[$ntp_package],
   }
-
-
+  package { $ssh_package:
+    ensure => installed,
+  }
   file { '/etc/ssh/sshd_config.d/00-fincore-hardening.conf':
     ensure  => file,
     content => epp('profile/sshd_hardening.conf.epp'),
     owner   => 'root',
     group   => 'root',
     mode    => '0600',
+    require => Package[$ssh_package],
   }
-
   exec { 'validate-sshd-config':
     command     => '/usr/sbin/sshd -t',
     refreshonly => true,
     subscribe   => File['/etc/ssh/sshd_config.d/00-fincore-hardening.conf'],
     notify      => Service[$ssh_service],
   }
-
   service { $ssh_service:
     ensure => running,
     enable => true,
