@@ -26,7 +26,10 @@ class profile::database (
     command => "/usr/bin/createdb ${database_name}",
     unless  => "/usr/bin/psql -lqt | /usr/bin/grep -qw ${database_name}",
     user    => 'postgres',
-    require => Service[$service_name],
+    require => [
+  Service[$service_name],
+  Package['postgresql-client'],
+],
     path    => ['/usr/bin', '/bin'],
   }
 }
