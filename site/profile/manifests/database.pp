@@ -24,12 +24,12 @@ class profile::database (
   # Create FinCore database if it does not exist
   exec { "create-${database_name}-database":
     command => "/usr/bin/createdb ${database_name}",
-    unless  => "/usr/bin/psql -lqt | /usr/bin/grep -qw ${database_name}",
+    unless  => "/usr/bin/test -x /usr/bin/psql && /usr/bin/psql -lqt | /usr/bin/grep -qw ${database_name}",
     user    => 'postgres',
     require => [
-  Service[$service_name],
-  Package['postgresql-client'],
-],
+      Service[$service_name],
+      Package['postgresql-client'],
+    ],
     path    => ['/usr/bin', '/bin'],
   }
 }
