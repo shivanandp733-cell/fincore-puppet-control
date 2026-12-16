@@ -1,3 +1,4 @@
+
 class profile::webserver (
   String $package_name,
   String $service_name,
@@ -57,4 +58,12 @@ class profile::webserver (
       Exec['validate-apache-config'],
     ],
   }
+
+  @@concat::fragment { "fincore-backend-${trusted['certname']}":
+    target  => '/etc/haproxy/fincore-backends.cfg',
+    content => "server ${trusted['certname']} ${facts['networking']['ip']}:80 check\n",
+    order   => '20',
+    tag     => 'fincore_haproxy_backend',
+  }
 }
+
