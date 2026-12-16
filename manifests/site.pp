@@ -9,5 +9,6 @@ node 'ubuntu-agent-01.fincore.internal' {
   }
 
   include profile::webserver
+  include profile::loadbalancer
 }
 

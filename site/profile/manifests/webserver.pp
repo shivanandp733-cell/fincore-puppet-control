@@ -65,5 +65,19 @@ class profile::webserver (
     order   => '20',
     tag     => 'fincore_haproxy_backend',
   }
+   @@haproxy::balancermember { "fincore-web-${trusted['certname']}":
+    listening_service => 'fincore-http',
+    server_names      => $trusted['certname'],
+    ipaddresses       => $facts['networking']['ip'],
+    ports             => [80],
+    options           => 'check',
+  }
+    @@haproxy::balancermember { "fincore-${trusted['certname']}":
+    listening_service => 'fincore-http',
+    server_names      => $trusted['certname'],
+    ipaddresses       => $facts['networking']['ip'],
+    ports             => [80],
+    options           => 'check',
+  }
 }
 
