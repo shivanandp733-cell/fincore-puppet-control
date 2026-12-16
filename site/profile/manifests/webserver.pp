@@ -32,7 +32,7 @@ class profile::webserver (
       'document_root' => $document_root,
     }),
     owner   => 'root',
-    group   => 'root',
+    group  => 'root',
     mode    => '0644',
     require => Package[$package_name],
   }
@@ -59,23 +59,10 @@ class profile::webserver (
     ],
   }
 
-  @@concat::fragment { "fincore-backend-${trusted['certname']}":
-    target  => '/etc/haproxy/fincore-backends.cfg',
-    content => "server ${trusted['certname']} ${facts['networking']['ip']}:80 check\n",
-    order   => '20',
-    tag     => 'fincore_haproxy_backend',
-  }
-   @@haproxy::balancermember { "fincore-web-${trusted['certname']}":
+  @@haproxy::balancermember { "fincore-web-${trusted['certname']}":
     listening_service => 'fincore-http',
-    server_names      => $trusted['certname'],
-    ipaddresses       => $facts['networking']['ip'],
-    ports             => [80],
-    options           => 'check',
-  }
-    @@haproxy::balancermember { "fincore-${trusted['certname']}":
-    listening_service => 'fincore-http',
-    server_names      => $trusted['certname'],
-    ipaddresses       => $facts['networking']['ip'],
+    server_names      => 'fincore-web-01',
+    ipaddresses       => [$facts['networking']['ip']],
     ports             => [80],
     options           => 'check',
   }
