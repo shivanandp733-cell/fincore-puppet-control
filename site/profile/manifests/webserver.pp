@@ -43,6 +43,12 @@ class profile::webserver (
     require => File['/etc/apache2/sites-available/fincore.conf'],
     notify  => Exec['validate-apache-config'],
   }
+  exec { 'disable-apache-default-site':
+  command => '/usr/sbin/a2dissite 000-default.conf',
+  onlyif  => '/usr/sbin/a2query -s 000-default',
+  require => Exec['enable-fincore-vhost'],
+  notify  => Exec['validate-apache-config'],
+  }
 
   exec { 'validate-apache-config':
     command     => '/usr/sbin/apache2ctl configtest',
